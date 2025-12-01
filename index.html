@@ -2,92 +2,99 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="mainStyle/style.css">
-    <link rel="stylesheet" href="mainPage.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
     <title>Yasser</title>
 </head>
-<body>
-    <div class="top">
-        <div class="top-container">
-            <a href="./index.html" id="top-buttons-home" class="top-button">
-                <h1>Home (1)</h1>
-            </a>
-            <a href="./media/media.html" id="top-buttons-media" class="top-button">
-                <h1>Media (2)</h1>
-            </a>
-            <a href="./projects/projs.html" id="top-buttons-projects" class="top-button">
-                <h1>Projects (3)</h1>
-            </a>
-            <a href="./blog/index.html" id="top-buttons-blog" class="top-button">
-                <h1>Blog (4)</h1>
-            </a>
-        </div>
-    </div>
-    <div class="main">
-        <div class="background">
-            <div class="left-terminal">
-                <p><span class="green-text">Yasser@DevGuru:~$</span> cat skills.json
-                <br>[<br>
-                    &emsp;"programming" : {<br>
-                    &emsp;&emsp;"languages" : [<br>
-                    &emsp;&emsp;&emsp;"C++",<br>
-                    &emsp;&emsp;&emsp;"Rust",<br>
-                    &emsp;&emsp;&emsp;"Java"<br>
-                    &emsp;&emsp;],<br>
-                    &emsp;&emsp;"skillSorted" : true<br>
-                    &emsp;}<br>
-                    &emsp;<br>
-                    &emsp;"knowledge" : {<br>
-                    &emsp;&emsp;"fields" : [<br>
-                    &emsp;&emsp;&emsp;"AI and data science",<br>
-                    &emsp;&emsp;&emsp;"Embedded systems",<br>
-                    &emsp;&emsp;&emsp;"Cybersecurity"<br>
-                    &emsp;&emsp;&emsp;"Electronics",<br>
-                    &emsp;&emsp;&emsp;"Software Defined Radio",<br>
-                    &emsp;&emsp;],<br>
-                    &emsp;&emsp;"skillSorted" : true<br>
-                    &emsp;}<br>
-                    ]<br>
-                </p>
-                <p><span class="green-text">Yasser@DevGuru:~$</span></p>
-            </div>
-            <div class="right-terminal">
-                <div class="top-terminal">
-                    <p><span class="green-text">Yasser@DevGuru:~$</span> python graduate.py<br>
-                        Running graduate.py...<br>
-                        Epoch 1/3<br>
-                        6/6 [=======================================] - 36m 6m/step<br>
-                        Epoch 2/3<br>
-                        3/3 [=======================================] - 18m 6m/step<br>
-                        Epoch 3/3<br>
-                        1/1 [=======================================] - 6m 6m/step <br>
-                        Training Complete <br>
-                        <span class="green-text">Yasser@DevGuru:~$</span> python career.py<br>
-                        Starting career search
-                    </p>
-                </div>
-                <div class="bottom-terminal">
-                    <p><span class="green-text">Yasser@DevGuru:~$</span> 
+<body style="background-color: black; color: white;">
+    <div id="boot" style="white-space: pre; font-family: monospace;"></div>
+    <script>
+        const bootLines = [
+            "[ OK ] Initializing PortfolioOS v1.0 …",
+            "[ OK ] Loading system configuration …",
+            "[ OK ] Allocating resources for user interface …",
+            "[ OK ] Initializing display modules …",
+            "[ OK ] Activating secure environment …",
+            "[ OK ] Mounting /home/yasserhcn …",
+            "[ OK ] Loading profile metadata …",
+            "[ OK ] Parsing identity manifest …",
+            "[ OK ] Synchronizing personal information records …",
+            "[ OK ] Starting module: education.service …",
+            "[ OK ] Importing academic history …",
+            "[ OK ] Validating degree credentials …",
+            "[ OK ] Compiling coursework summaries …",
+            "[ OK ] Starting module: skills.service …",
+            "[ OK ] Loading technical skillset …",
+            "[ OK ] Detecting supported languages and frameworks …",
+            "[ OK ] Initializing competence indicators …",
+            "[ OK ] Calibrating proficiency model …",
+            "[ OK ] Starting module: projects.service …",
+            "[ OK ] Scanning project repository …",
+            "[ OK ] Verifying project integrity …",
+            "[ OK ] Registering project metadata …",
+            "[ OK ] Linking documentation assets …",
+            "[ OK ] Starting module: experience.service …",
+            "[ OK ] Importing professional background …",
+            "[ OK ] Loading responsibilities and achievements …",
+            "[ OK ] Normalizing timeline data …",
+            "[ OK ] Starting module: certifications.service …",
+            "[ OK ] Detecting active certifications …",
+            "[ OK ] Validating credential authenticity …",
+            "[ OK ] Indexing renewal dates …",
+            "[ OK ] Initializing analytics engine …",
+            "[ OK ] Compiling strengths and specialization metrics …",
+            "[ OK ] Updating capability map …",
+            "[ OK ] Starting communication interface …",
+            "[ OK ] Registering contact endpoints …",
+            "[ OK ] Initializing network availability checks …",
+            "[ OK ] Synchronizing with external profiles …",
+            "[ OK ] Preparing UI kernel …",
+            "[ OK ] Loading shell environment …",
+            "[ OK ] Registering custom commands …",
+            "[ OK ] Building navigation structure …",
+            "[ OK ] Executing self-tests …",
+            "[ OK ] Verifying data integrity …",
+            "[ OK ] Checking system responsiveness …",
+            "[ OK ] Ensuring secure operation mode …",
+            "[ OK ] Loading visual assets …",
+            "[ OK ] Preparing typography configuration …",
+            "[ OK ] Applying color palette presets …",
+            "[ OK ] Starting interactive environment …",
+            "[ OK ] Activating command processor …",
+            "[ OK ] Initializing session manager …",
+            "[ OK ] PortfolioOS ready.",
+            "Launching shell…"
+        ];
 
-                    </p>
-                </div>
-                
-            </div>
-        </div>
+        let index = 0;
+        const output = document.getElementById("boot");
 
-        <div class="overlay"></div>
+        function printNextLine() {
+            if (index >= bootLines.length){
+                //document.location.href = "./media/selection-page.html"
+                return;
+            }
 
-        <div class="foreground">
-            <div class="centered">
-                <h1 style="font-size: 6rem; color: black;">Hello</h1>
-                <h3 style="font-size: 2.5rem;">I'm yasser.</h3>
-                <h3 style="font-size: 2.5rem;">Computer science graduate.</h3>
-                <h3 style="font-size: 2.5rem;">With a master's in AI and Data science</h3>
-            </div>
-        </div>
-    </div>
+            let text = bootLines[index];
+            let htmlText;
+            if(text.substr(0, 6) == "[ OK ]"){
+                htmlText = `<span style="color:lime;">${text.substr(0, 7)}</span> ${text.substring(7)} <br>`;
+            }else{
+                htmlText = `${text} <br>`;
+            }
+
+            output.innerHTML += htmlText
+            output.scrollTop = output.scrollHeight;
+
+            index++;
+
+            const delay = (Math.random() * 20) + 20;
+
+            setTimeout(printNextLine, delay);
+        }
+
+        printNextLine();
+    </script>
 </body>
 </html>
