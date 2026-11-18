@@ -452,8 +452,8 @@
   }
 
   .hint-line {
-    width: 1px;
-    height: 96px;
+    width: 80em;
+    height: 1px;
     background: linear-gradient(
       to bottom,
       rgba(217, 160, 91, 0),
@@ -467,12 +467,12 @@
   @keyframes hint-pulse {
     0%,
     100% {
-      opacity: 0.35;
-      transform: scaleY(0.82);
+      opacity: 0.1;
+      transform: scaleX(0.9);
     }
     50% {
-      opacity: 0.8;
-      transform: scaleY(1);
+      opacity: 0.3;
+      transform: scaleX(1);
     }
   }
 

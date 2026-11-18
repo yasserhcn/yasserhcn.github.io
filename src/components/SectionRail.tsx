@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { sections } from '../content/sections';
+import { useEffect, useState } from "react";
+import { sections } from "../content/sections";
 
 interface SectionRailProps {
   activeId: string;
@@ -21,11 +21,16 @@ export function SectionRail({ activeId, onNavigate }: SectionRailProps) {
 
     const compute = () => {
       frame = 0;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
 
       const next = sections.map((section) => {
         const element = document.getElementById(section.id);
-        const top = element ? element.getBoundingClientRect().top + window.scrollY : 0;
+        const top = element
+          ? element.getBoundingClientRect().top + window.scrollY
+          : 0;
         return {
           id: section.id,
           fraction: Math.min(1, Math.max(0, top / maxScroll)),
@@ -41,7 +46,8 @@ export function SectionRail({ activeId, onNavigate }: SectionRailProps) {
 
       const overflow = Math.max(0, (next[next.length - 1]?.fraction ?? 0) - 1);
       if (overflow > 0) {
-        for (const item of next) item.fraction = Math.max(0, item.fraction - overflow);
+        for (const item of next)
+          item.fraction = Math.max(0, item.fraction - overflow);
       }
 
       setPositions(next);
@@ -52,15 +58,15 @@ export function SectionRail({ activeId, onNavigate }: SectionRailProps) {
     };
 
     compute();
-    window.addEventListener('resize', schedule);
-    window.addEventListener('load', schedule);
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
 
     const observer = new ResizeObserver(schedule);
     observer.observe(document.body);
 
     return () => {
-      window.removeEventListener('resize', schedule);
-      window.removeEventListener('load', schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("load", schedule);
       observer.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };
@@ -68,10 +74,11 @@ export function SectionRail({ activeId, onNavigate }: SectionRailProps) {
 
   return (
     <nav aria-label="Sections" className="section-rail hidden lg:block">
-      <div className="relative h-[320px]">
+      <div className="relative h-[80dvh]">
         {sections.map((section, index) => {
           const active = section.id === activeId;
-          const fallback = sections.length > 1 ? index / (sections.length - 1) : 0;
+          const fallback =
+            sections.length > 1 ? index / (sections.length - 1) : 0;
           const position = positions.find((item) => item.id === section.id);
           const top = (position?.fraction ?? fallback) * 100;
 
@@ -82,7 +89,7 @@ export function SectionRail({ activeId, onNavigate }: SectionRailProps) {
               className="rail-tick"
               style={{ top: `${top}%` }}
               data-active={active}
-              aria-current={active ? 'location' : undefined}
+              aria-current={active ? "location" : undefined}
               aria-label={`${section.index} — ${section.title}`}
               onClick={(event) => {
                 event.preventDefault();
