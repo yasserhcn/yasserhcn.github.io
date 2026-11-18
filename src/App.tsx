@@ -1,40 +1,79 @@
-import { useEffect, useState } from 'react'
-import { GalaxyCanvas } from './components/GalaxyCanvas'
-import { HeroContent } from './components/HeroContent'
-
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+import { useEffect } from 'react';
+import { DevFabricPanelGate } from './components/DevFabricPanel';
+import { FabricBackground } from './components/FabricBackground';
+import { MobileSectionLabel } from './components/MobileSectionLabel';
+import { SectionRail } from './components/SectionRail';
+import { CapabilityMapSection } from './components/sections/CapabilityMapSection';
+import { ContactSection } from './components/sections/ContactSection';
+import { DesignedSystemsSection } from './components/sections/DesignedSystemsSection';
+import { IndexSection } from './components/sections/IndexSection';
+import { ServiceRecordSection } from './components/sections/ServiceRecordSection';
+import { sectionIds } from './content/sections';
+import { featuredProjects } from './content/projects';
+import { useActiveSection } from './hooks/useActiveSection';
+import { useSmoothScroll } from './hooks/useSmoothScroll';
 
 export default function App() {
-  const [reducedMotion, setReducedMotion] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia(REDUCED_MOTION_QUERY).matches,
-  )
+  const activeId = useActiveSection(sectionIds);
+  const scrollToSection = useSmoothScroll();
 
   useEffect(() => {
-    const media = window.matchMedia(REDUCED_MOTION_QUERY)
-    const onChange = (event: MediaQueryListEvent) => setReducedMotion(event.matches)
+    const rawHash = window.location.hash.replace(/^#/, '');
+    if (!rawHash) return;
 
-    media.addEventListener('change', onChange)
-    return () => media.removeEventListener('change', onChange)
-  }, [])
+    const isProjectHash = featuredProjects.some((project) => project.slug === rawHash);
+    const targetId = document.getElementById(rawHash)
+      ? rawHash
+      : isProjectHash
+        ? 'designed-systems'
+        : null;
+
+    if (!targetId) return;
+
+    const scrollToTarget = () => {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const top = target.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, Math.max(0, top - 16));
+    };
+
+    const frame = requestAnimationFrame(() => {
+      requestAnimationFrame(scrollToTarget);
+    });
+    const timer = window.setTimeout(scrollToTarget, 140);
+    const onLoad = () => scrollToTarget();
+
+    window.addEventListener('load', onLoad, { once: true });
+    void document.fonts?.ready.then(scrollToTarget);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      window.removeEventListener('load', onLoad);
+    };
+  }, []);
 
   return (
-    <main className="relative isolate min-h-svh w-full overflow-hidden bg-black">
-      <GalaxyCanvas reducedMotion={reducedMotion} />
+    <>
+      <FabricBackground />
+      <div className="content-scrim" aria-hidden="true" />
 
-      <div
-        className="pointer-events-none absolute inset-0 z-[1] bg-black/30"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.72)_100%)]"
-        aria-hidden="true"
-      />
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
 
-      <div className="relative z-10 flex min-h-svh flex-col items-center justify-center px-6">
-        <HeroContent />
-      </div>
-    </main>
-  )
+      <SectionRail activeId={activeId} onNavigate={scrollToSection} />
+      <MobileSectionLabel activeId={activeId} />
+
+      <main id="main" tabIndex={-1} className="relative z-10 focus:outline-none">
+        <IndexSection />
+        <DesignedSystemsSection />
+        <ServiceRecordSection />
+        <CapabilityMapSection />
+        <ContactSection />
+      </main>
+
+      <DevFabricPanelGate />
+    </>
+  );
 }

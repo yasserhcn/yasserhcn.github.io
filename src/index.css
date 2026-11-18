@@ -1,43 +1,579 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-md: 45rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 90rem;
+
+  --color-bg: #0a0b0d;
+  --color-surface: #14161a;
+  --color-surface-raised: #191c21;
+  --color-ink: #e7e9ec;
+  --color-muted: #8b929c;
+  --color-faint: #5b616b;
+  --color-line: #2a2e34;
+  --color-accent: #d9a05b;
+  --color-steel: #7f9bb8;
+  --color-community: #9aa0a6;
+
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
 @layer base {
-  html,
-  body,
-  #root {
-    height: 100%;
+  html {
+    background-color: var(--color-bg);
+    color-scheme: dark;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #343941 var(--color-bg);
   }
 
   body {
-    margin: 0;
-    background-color: #000;
-    color-scheme: dark;
+    min-width: 320px;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  ::selection {
+    background: rgba(217, 160, 91, 0.28);
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #343941;
+    border: 3px solid var(--color-bg);
+    border-radius: 999px;
+  }
+
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  [data-section-title]:focus {
+    outline: none;
+  }
+
+  abbr[title] {
+    text-decoration: none;
+  }
 }
 
-@keyframes hero-rise {
-  from {
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 104rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  @media (min-width: 45rem) {
+    .shell {
+      padding-inline: clamp(1.5rem, 2.5vw, 2rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .shell {
+      padding-inline: clamp(1.75rem, 2.5vw, 2rem);
+    }
+  }
+
+  /* Until the shell centers with enough margin to hold the rail, reserve its
+     space on the right so content never collides with the ticks. */
+  @media (min-width: 64rem) and (max-width: 111.999rem) {
+    .shell {
+      padding-right: clamp(5.25rem, 7vw, 5.5rem);
+    }
+  }
+
+  .content-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(10, 11, 13, 0.62) 0%,
+      rgba(10, 11, 13, 0.42) 38%,
+      rgba(10, 11, 13, 0.16) 72%,
+      rgba(10, 11, 13, 0) 100%
+    );
+  }
+
+  @media (max-width: 44.999rem) {
+    .content-scrim {
+      background: rgba(10, 11, 13, 0.55);
+    }
+  }
+
+  .fabric-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .fabric-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .fabric-fallback {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-bg);
+    background-image:
+      linear-gradient(to right, rgba(168, 176, 187, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(168, 176, 187, 0.09) 1px, transparent 1px),
+      linear-gradient(to right, rgba(168, 176, 187, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(168, 176, 187, 0.05) 1px, transparent 1px);
+    background-size:
+      240px 240px,
+      240px 240px,
+      48px 48px,
+      48px 48px;
+  }
+
+  .fabric-fallback::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 35%, rgba(10, 11, 13, 0.55) 100%);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 100;
+    background: var(--color-accent);
+    color: #0a0b0d;
+    padding: 10px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: top 120ms ease;
+  }
+
+  .skip-link:focus {
+    top: 16px;
+  }
+
+  /* Section rail */
+  .section-rail {
+    position: fixed;
+    right: 1.375rem;
+    top: 50%;
+    z-index: 40;
+    width: 13.25rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .rail-tick {
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 2rem;
+    padding-left: 1.5rem;
+    transform: translateY(-50%);
+    pointer-events: auto;
+  }
+
+  .rail-label {
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    transform: translate(4px, -50%);
+    transition: transform 160ms ease;
+  }
+
+  .rail-index {
+    display: inline-block;
     opacity: 0;
-    transform: translateY(16px);
+    transition: opacity 160ms ease;
   }
-  to {
+
+  .rail-title {
+    position: absolute;
+    right: calc(100% + 0.5em);
+    top: 50%;
+    white-space: nowrap;
+    opacity: 0;
+    color: var(--color-muted);
+    transform: translateY(-50%);
+    transition:
+      opacity 160ms ease,
+      color 160ms ease;
+  }
+
+  .rail-tick[data-active="true"] .rail-index {
     opacity: 1;
-    transform: translateY(0);
+    color: var(--color-ink);
   }
-}
 
-.hero-rise {
-  animation: hero-rise 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+  .rail-tick:hover .rail-label,
+  .rail-tick:focus-visible .rail-label {
+    transform: translate(0, -50%);
+  }
 
-.hero-rise-delayed {
-  animation: hero-rise 2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+  .rail-tick:hover .rail-index,
+  .rail-tick:focus-visible .rail-index,
+  .rail-tick:hover .rail-title,
+  .rail-tick:focus-visible .rail-title {
+    opacity: 1;
+  }
+
+  .rail-tick:hover .rail-title,
+  .rail-tick:focus-visible .rail-title {
+    color: var(--color-ink);
+  }
+
+  /* At standard desktop widths the rail sits inside the content margin, so a
+     full label is only shown transiently, over a scrim, on hover or focus. */
+  @media (max-width: 129.999rem) {
+    .rail-tick:hover .rail-title,
+    .rail-tick:focus-visible .rail-title {
+      background: rgba(10, 11, 13, 0.94);
+      padding: 5px 7px;
+    }
+  }
+
+  /* Only once the centered shell leaves a gutter wide enough for the rail and
+     its longest label does the active title persist. */
+  @media (min-width: 130rem) {
+    .rail-tick[data-active="true"] .rail-title {
+      opacity: 1;
+      color: var(--color-ink);
+    }
+  }
+
+  .rail-dash {
+    display: block;
+    width: 0.875rem;
+    height: 1px;
+    background: var(--color-faint);
+    transition:
+      width 160ms ease,
+      height 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .rail-tick:hover .rail-dash,
+  .rail-tick:focus-visible .rail-dash {
+    background: var(--color-muted);
+  }
+
+  .rail-tick[data-active="true"] .rail-dash {
+    width: 30px;
+    height: 2px;
+    background: var(--color-accent);
+  }
+
+  .mobile-section-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 40;
+    height: 48px;
+    padding: 12px 20px;
+    background: linear-gradient(
+      to bottom,
+      rgba(10, 11, 13, 0.97) 0%,
+      rgba(10, 11, 13, 0.82) 54%,
+      rgba(10, 11, 13, 0) 100%
+    );
+    pointer-events: none;
+  }
+
+  .mobile-section-label {
+    display: inline-block;
+    padding-block: 2px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  /* Project strips */
+  .strip {
+    position: relative;
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    padding: 16px 16px 14px 20px;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .strip::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    bottom: -1px;
+    width: 2px;
+    background: transparent;
+    transition: background-color 160ms ease;
+  }
+
+  .strip:hover {
+    background: var(--color-surface-raised);
+    transform: translateY(-1px);
+  }
+
+  .strip[data-selected="true"] {
+    background: var(--color-surface-raised);
+    border-color: #383e46;
+  }
+
+  .strip[data-selected="true"]::before {
+    background: var(--color-accent);
+  }
+
+  .strip[data-selected="true"] .tag {
+    color: var(--color-accent);
+    border-color: rgba(217, 160, 91, 0.38);
+  }
+
+  .strip--tab {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .project-workbench {
+    height: clamp(27rem, 54vh, 34rem);
+  }
+
+  .project-scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-color: auto;
+  }
+
+  /* Firefox uses the standard properties; Chromium and Safari get the styled
+     scrollbar below. Mixing both makes Chromium fall back to its own thin
+     scrollbar, complete with stepper arrows. */
+  @supports not selector(::-webkit-scrollbar) {
+    .project-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #4a515b transparent;
+    }
+  }
+
+  .project-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .project-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .project-scroll::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .project-scroll::-webkit-scrollbar-thumb {
+    background: #4a515b;
+    border: 2px solid var(--color-surface);
+    border-radius: 999px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-line);
+    padding: 2px 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    transition:
+      color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .link {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition:
+      color 140ms ease,
+      text-decoration-color 140ms ease;
+  }
+
+  .link:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+
+  .hint-line {
+    width: 1px;
+    height: 96px;
+    background: linear-gradient(
+      to bottom,
+      rgba(217, 160, 91, 0),
+      rgba(217, 160, 91, 0.55),
+      rgba(217, 160, 91, 0)
+    );
+    transform-origin: top;
+    animation: hint-pulse 3.8s ease-in-out infinite;
+  }
+
+  @keyframes hint-pulse {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scaleY(0.82);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scaleY(1);
+    }
+  }
+
+  /* Service record */
+  .record-hairline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(231, 233, 236, 0.055);
+  }
+
+  .track-line--community {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      var(--color-community) 0,
+      var(--color-community) 5px,
+      transparent 5px,
+      transparent 10px
+    );
+  }
+
+  /* Capability map */
+  .cap-panel {
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  }
+
+  .cap-stem {
+    width: 1px;
+    height: 26px;
+    margin-inline: auto;
+    background: var(--color-line);
+  }
+
+  .cap-bus {
+    height: 1px;
+    width: 100%;
+    background: var(--color-line);
+  }
+
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--color-line);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1;
+    color: var(--color-faint);
+  }
+
+  .mark[data-on="true"] {
+    color: var(--color-ink);
+    border-color: #474d56;
+    background: rgba(231, 233, 236, 0.06);
+  }
+
+  /* Contact printout */
+  .leader {
+    flex: 1 1 auto;
+    min-width: 1.5rem;
+    border-bottom: 1px dotted var(--color-line);
+    transform: translateY(-0.28em);
+  }
+
+  .seat {
+    background: var(--color-surface);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 24px 60px -40px rgba(0, 0, 0, 0.95);
+  }
+
+  .project-fade {
+    animation: project-fade 150ms ease-out both;
+  }
+
+  @keyframes project-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-rise,
-  .hero-rise-delayed {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .strip:hover {
+    transform: none;
   }
 }
