@@ -22,6 +22,16 @@ npm run preview
 npm run lint
 ```
 
+## Publish with GitHub Pages
+
+The `Deploy to GitHub Pages` workflow builds and deploys the site when changes
+are pushed to `main`. You can also start it manually from the Actions tab.
+
+In the repository settings, open **Pages** and set the build and deployment
+source to **GitHub Actions**. The workflow publishes the `dist` build output.
+Vite automatically uses the repository subpath for project sites and `/` for
+repositories named `<owner>.github.io`.
+
 ## Where to edit content
 
 | File | Contains |

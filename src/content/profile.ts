@@ -11,7 +11,7 @@ export const profile: Profile = {
     'I design systems, safely integrate AI, and geek over aerospace.',
   currentRole: 'AI Engineer - Algérie poste',
   focus: 'Software development, AI integration and training',
-  status: 'Algiers - UTC+1 [CHANGE THIS BEFORE DEPLOYMENT]',
+  status: 'Algiers - UTC+1',
   email: 'haciniyassermc@gmail.com',
   github: 'https://github.com/yasserhcn',
   linkedin: 'https://www.linkedin.com/in/yasser-hacini-a53320261/',
