@@ -14,30 +14,29 @@ export const capabilityFields: ReadonlyArray<{ id: CapabilityFieldId; label: str
  */
 export const capabilities: Capability[] = [
   // Aerospace
-  { field: 'aerospace', name: 'Orbital mechanics', formal: true, applied: false, conceptual: true, crossCutting: false },
-  { field: 'aerospace', name: 'Flight dynamics', formal: false, applied: false, conceptual: true, crossCutting: false },
-  { field: 'aerospace', name: 'RTOS', formal: true, applied: true, conceptual: false, crossCutting: false },
-  { field: 'aerospace', name: 'Embedded systems', formal: true, applied: true, conceptual: false, crossCutting: false },
+  { field: 'aerospace', name: 'Orbital mechanics', formal: false, applied: true, conceptual: true, crossCutting: false },
+  { field: 'aerospace', name: 'RTOS', formal: false, applied: true, conceptual: true, crossCutting: false },
+  { field: 'aerospace', name: 'Embedded systems', formal: false, applied: true, conceptual: true, crossCutting: false },
   { field: 'aerospace', name: 'Systems engineering', formal: false, applied: true, conceptual: true, crossCutting: false },
-
+  { field: 'aerospace', name: 'Flight dynamics', formal: false, applied: false, conceptual: true, crossCutting: false },
+  
   // Software
-  { field: 'software', name: 'CI / CD', applied: true, formal: false, conceptual: false, crossCutting: false },
-  { field: 'software', name: 'Containers', applied: true, formal: false, conceptual: false, crossCutting: false },
-  { field: 'software', name: 'Software architecture', formal: true, applied: true, conceptual: false, crossCutting: false },
+  { field: 'software', name: 'Containers', applied: true, formal: true, conceptual: true, crossCutting: false },
+  { field: 'software', name: 'Software architecture', formal: true, applied: true, conceptual: true, crossCutting: false },
+  { field: 'software', name: 'CI / CD', applied: true, formal: false, conceptual: true, crossCutting: false },
+  { field: 'software', name: 'Testing', applied: true, formal: false, conceptual: true, crossCutting: false },
   { field: 'software', name: 'Distributed systems', applied: false, formal: false, conceptual: true, crossCutting: false },
-  { field: 'software', name: 'Testing', applied: true, formal: false, conceptual: false, crossCutting: false },
 
   // AI / ML
-  { field: 'ai-ml', name: 'Deep learning', formal: true, applied: true, conceptual: false, crossCutting: false },
-  { field: 'ai-ml', name: 'Evaluation', formal: false, applied: true, conceptual: false, crossCutting: false },
-  { field: 'ai-ml', name: 'Transformers', formal: true, applied: true, conceptual: false, crossCutting: false },
+  { field: 'ai-ml', name: 'Deep learning', formal: true, applied: true, conceptual: true, crossCutting: false },
+  { field: 'ai-ml', name: 'Machine learning', formal: true, applied: true, conceptual: true, crossCutting: false },
+  { field: 'ai-ml', name: 'Data modeling', formal: true, applied: false, conceptual: true, crossCutting: false },
+  { field: 'ai-ml', name: 'Interpretability', formal: false, applied: true, conceptual: true, crossCutting: false },
   { field: 'ai-ml', name: 'AI safety', formal: false, applied: false, conceptual: true, crossCutting: false },
-  { field: 'ai-ml', name: 'Interpretability', formal: false, applied: false, conceptual: true, crossCutting: false },
-  { field: 'ai-ml', name: 'Data pipelines', formal: false, applied: true, conceptual: false, crossCutting: false },
 
   // Cross-cutting band
-  { field: 'software', name: 'Security', formal: false, applied: false, conceptual: true, crossCutting: true },
-  { field: 'software', name: 'Observability', formal: false, applied: true, conceptual: false, crossCutting: true },
+  { field: 'software', name: 'Security', formal: true, applied: true, conceptual: true, crossCutting: true },
+  { field: 'software', name: 'Observability', formal: false, applied: true, conceptual: true, crossCutting: true },
   { field: 'software', name: 'Reliability', formal: false, applied: true, conceptual: true, crossCutting: true },
 ];
 

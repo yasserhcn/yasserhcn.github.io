@@ -1,15 +1,15 @@
-import type { Project } from '../../content/types';
-import { useSeat } from '../../hooks/useSeat';
-import { ExternalIcon } from '../Icons';
-import { FigureGrid } from './FigureGrid';
-import { ProjectFigure } from './ProjectFigure';
+import type { Project } from "../../content/types";
+import { useSeat } from "../../hooks/useSeat";
+import { ExternalIcon } from "../Icons";
+import { FigureGrid } from "./FigureGrid";
+import { ProjectFigure } from "./ProjectFigure";
 
 export function ProjectDetail({
   project,
-  variant = 'panel',
+  variant = "panel",
 }: {
   project: Project;
-  variant?: 'panel' | 'accordion';
+  variant?: "panel" | "accordion";
 }) {
   const seatRef = useSeat<HTMLElement>();
   const heroFigure = project.figures[0];
@@ -18,11 +18,11 @@ export function ProjectDetail({
   return (
     <article
       ref={seatRef}
-      tabIndex={variant === 'panel' ? 0 : undefined}
+      tabIndex={variant === "panel" ? 0 : undefined}
       className={
-        variant === 'panel'
-          ? 'project-scroll seat h-full border border-line p-5 focus:outline-none lg:p-6'
-          : 'seat p-4 md:p-5'
+        variant === "panel"
+          ? "project-scroll seat h-full border border-line p-5 focus:outline-none lg:p-6"
+          : "seat p-4 md:p-5"
       }
     >
       <header>
@@ -43,24 +43,35 @@ export function ProjectDetail({
 
         {project.role ? (
           <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.08em] text-faint">
-            Role — {project.role}
+            Role - {project.role}
           </p>
         ) : null}
       </header>
 
-      {heroFigure ? <ProjectFigure figure={heroFigure} mode="hero" className="mt-6" /> : null}
+      {heroFigure ? (
+        <ProjectFigure figure={heroFigure} mode="hero" className="mt-6" />
+      ) : null}
 
-      <section className="mt-6 border-t border-line pt-4" aria-labelledby={`${project.slug}-goals`}>
+      <section
+        className="mt-6 border-t border-line pt-4"
+        aria-labelledby={`${project.slug}-goals`}
+      >
         <h4
           id={`${project.slug}-goals`}
           className="font-mono text-[11px] uppercase tracking-[0.12em] text-faint"
         >
-          Goals achieved
+          Goals
         </h4>
         <ul className="mt-3 space-y-2">
           {project.goals.map((goal, index) => (
-            <li key={`${project.slug}-goal-${index}`} className="flex gap-3 text-[13px] leading-snug text-muted">
-              <span className="mt-[7px] h-1 w-1 shrink-0 bg-accent" aria-hidden="true" />
+            <li
+              key={`${project.slug}-goal-${index}`}
+              className="flex gap-3 text-[13px] leading-snug text-muted"
+            >
+              <span
+                className="mt-[7px] h-1 w-1 shrink-0 bg-accent"
+                aria-hidden="true"
+              />
               <span>{goal}</span>
             </li>
           ))}
@@ -75,7 +86,9 @@ export function ProjectDetail({
             <h4 className="font-mono text-[11px] uppercase tracking-[0.12em] text-faint">
               {decision.label}
             </h4>
-            <p className="mt-2 text-[13px] leading-relaxed text-muted">{decision.text}</p>
+            <p className="mt-2 text-[13px] leading-relaxed text-muted">
+              {decision.text}
+            </p>
           </section>
         ))}
       </div>

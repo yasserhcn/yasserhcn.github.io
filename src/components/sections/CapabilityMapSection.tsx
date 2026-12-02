@@ -1,10 +1,16 @@
-import { capabilities, capabilityFields, provenanceLegend } from '../../content/capabilities';
-import { SectionHeader } from '../SectionHeader';
-import { CapabilityField } from '../capability/CapabilityField';
-import { CrossCuttingBand } from '../capability/CrossCuttingBand';
+import {
+  capabilities,
+  capabilityFields,
+  provenanceLegend,
+} from "../../content/capabilities";
+import { SectionHeader } from "../SectionHeader";
+import { CapabilityField } from "../capability/CapabilityField";
+import { CrossCuttingBand } from "../capability/CrossCuttingBand";
 
 export function CapabilityMapSection() {
-  const crossCutting = capabilities.filter((capability) => capability.crossCutting);
+  const crossCutting = capabilities.filter(
+    (capability) => capability.crossCutting,
+  );
 
   return (
     <section
@@ -17,7 +23,6 @@ export function CapabilityMapSection() {
           id="capability-map"
           index="04"
           title="Capability Map"
-          note="F / A / C"
           description="Capabilities grouped by primary field, with their provenance attached to each entry."
         />
 
@@ -32,7 +37,7 @@ export function CapabilityMapSection() {
                 <dt className="mark" data-on="true" title={item.meaning}>
                   {item.mark}
                 </dt>
-                <dd>{item.meaning.split(' ')[0]}</dd>
+                <dd>{item.meaning.split(" ")[0]}</dd>
               </div>
             ))}
           </dl>
@@ -45,7 +50,8 @@ export function CapabilityMapSection() {
               field={field.id}
               label={field.label}
               items={capabilities.filter(
-                (capability) => capability.field === field.id && !capability.crossCutting,
+                (capability) =>
+                  capability.field === field.id && !capability.crossCutting,
               )}
             />
           ))}

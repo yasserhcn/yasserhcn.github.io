@@ -6,6 +6,6 @@ export const contact: ContactInfo = {
   github: profile.github,
   linkedin: profile.linkedin,
   resumeUrl: profile.resumeUrl,
-  location: '[City · UTC±X]',
-  updated: '2026-11-15',
+  location: 'Algiers - UTC+1',
+  updated: '2026-11-21',
 };

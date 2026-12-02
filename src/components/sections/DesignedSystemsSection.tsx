@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import {
+  Fragment,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from 'react';
 import { featuredProjects } from '../../content/projects';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { SectionHeader } from '../SectionHeader';
@@ -154,24 +161,37 @@ export function DesignedSystemsSection() {
                 role="tablist"
                 aria-label="Featured systems"
                 aria-orientation="vertical"
-                className="flex h-full min-h-0 flex-col gap-3"
+                className="strip-bay"
                 onKeyDown={onTabKeyDown}
               >
                 {featuredProjects.map((project, index) => (
-                  <ProjectStrip
-                    key={project.id}
-                    project={project}
-                    selected={project.id === selectedId}
-                    onSelect={() => selectProject(project.id)}
-                    mode="tab"
-                    id={`project-tab-${project.slug}`}
-                    controls={PANEL_ID}
-                    tabIndex={project.id === selectedId ? 0 : -1}
-                    registerRef={(element) => {
-                      tabRefs.current[index] = element;
-                    }}
-                  />
+                  <Fragment key={project.id}>
+                    {index === 0 ? (
+                      <span
+                        className="strip-clip strip-clip--end strip-clip--top"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <span className="strip-clip" aria-hidden="true" />
+                    )}
+                    <ProjectStrip
+                      project={project}
+                      selected={project.id === selectedId}
+                      onSelect={() => selectProject(project.id)}
+                      mode="tab"
+                      id={`project-tab-${project.slug}`}
+                      controls={PANEL_ID}
+                      tabIndex={project.id === selectedId ? 0 : -1}
+                      registerRef={(element) => {
+                        tabRefs.current[index] = element;
+                      }}
+                    />
+                  </Fragment>
                 ))}
+                <span
+                  className="strip-clip strip-clip--end strip-clip--bottom"
+                  aria-hidden="true"
+                />
               </div>
 
               {selected ? (

@@ -12,7 +12,7 @@ function StatusRow({
   return (
     <div className="statusrow grid grid-cols-[5.25rem_1fr] gap-4 border-b border-line/70 py-2.5 lg:h-[5em]">
       <div className="flex flex-col justify-around">
-        <dt className="h-fit pt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-faint">
+        <dt className="h-fit pt-0.5 font-mono text-[11px] uppercase tracking-widest text-faint">
           {label}
         </dt>
       </div>
@@ -55,11 +55,6 @@ export function IndexSection() {
     >
       <div className="shell grid grid-cols-12 gap-x-6 gap-y-14">
         <div className="col-span-12 md:col-span-7 flex flex-col justify-around">
-          {/* <p className="mb-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-            <span className="h-px w-6 bg-accent/80" aria-hidden="true" />
-            {profile.eyebrow}
-          </p> */}
-
           <div>
             <h1
               id="index-title"
